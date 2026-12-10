@@ -119,7 +119,8 @@ export const defaultTheme: (locale: string, fontFamily?: string) => Highcharts.O
     },
     chart: {
         style: {
-            fontFamily: fontFamily ?? '"Barlow Semi Condensed", Verdana, sans-serif'
+            fontFamily: fontFamily ?? '"Barlow Semi Condensed", Verdana, sans-serif',
+            containerType: 'inline-size' // Makes cqw units in the title maxWidth resolve against the chart
         },
         spacingLeft: 20, // for tilted labels to fit in the x axis with ellipsis overflow
         height: (9 / 16 * 100) + '%'
@@ -143,7 +144,7 @@ export const defaultTheme: (locale: string, fontFamily?: string) => Highcharts.O
             fontSize: '1.25rem',
             fontWeight: '500',
             textAlign: 'left',
-            maxWidth: 'calc(100% - 4rem)', // Restrict the width to leave space for the BurgerMenu
+            maxWidth: 'calc(100cqw - 4rem)', // Relative to the chart container (containerType in chart.style) to leave space for the BurgerMenu; % would resolve against the shrink-wrapped title in Highcharts 13
             whiteSpace: 'normal', // Allow wrapping
         },
         align: 'left',
