@@ -1,6 +1,6 @@
 {
   "name": "@statisticsfinland/pxvisualizer",
-  "version": "1.4.14",
+  "version": "1.4.15",
   "description": "Component library for visualizing PxGraf data",
   "main": "./dist/pxv.cjs",
   "jestSonar": {
@@ -100,17 +100,17 @@
       "picomatch": "2.3.2"
     },
     "test-exclude": {
-      "glob": "^14.0.5",
-      "minimatch": "^11.0.8"
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.12"
     },
     "@jest/reporters": {
-      "glob": "^14.0.5"
+      "glob": "^14.0.9"
     },
     "jest-config": {
-      "glob": "^14.0.5"
+      "glob": "^14.0.9"
     },
     "jest-runtime": {
-      "glob": "^14.0.5"
+      "glob": "^14.0.9"
     },
     "webpack-dev-middleware": "^7.4.6"
   }
