@@ -3,7 +3,7 @@ import { Translations } from "../../conversion/translations";
 import { convertToRelative } from "../../conversion/viewUtils";
 import { EVisualizationType } from "../../types";
 import { View } from "../../types/view";
-import { formatMissingData } from "../tableUtils";
+import { formatMissingData, formatNumericValue } from "../tableUtils";
 import { TCell } from "./xlsxTypes";
 
 // This is a separate function to allow for unit testing
@@ -37,10 +37,10 @@ export const buildCellRows: (view: View, locale: string) => TCell[][] = (view, l
         let row: (string | number)[] = []
         if (serie.rowNameGroup.length > 0) row = serie.rowNameGroup.map(name => name[locale]);
 
-        // Set display precision and decimal separator
+        // XLSX numeric cells require a decimal point regardless of locale.
         row = row.concat(serie.series.map(n => {
             if (n.value === null) return formatMissingData(n.missingCode, locale);
-            else return Number(n.value.toFixed(n.precision));
+            else return Number(formatNumericValue(n.value, n.precision, 'en'));
         }));
 
         return buildCellRow(row, 0, gridWidth);
